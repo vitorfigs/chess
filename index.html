@@ -1,5 +1,8 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#262522"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icone-192.png"><link rel="apple-touch-icon" href="icone-192.png"><script>if("serviceWorker" in navigator&&location.protocol!=="file:")navigator.serviceWorker.register("sw.js")</script><script>const LANG=(()=>{try{return localStorage.capiLang==='pt'?'pt':'en'}catch{return 'en'}})();if(LANG==='pt')document.documentElement.lang='pt-BR'</script>
+<html lang="en" translate="no" class="notranslate"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#262522"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icone-192.png"><link rel="apple-touch-icon" href="icone-192.png"><script>if("serviceWorker" in navigator&&location.protocol!=="file:")navigator.serviceWorker.register("sw.js")</script><meta name="google" content="notranslate"><script>const LS=(()=>{let s;try{s=window.localStorage;s.setItem('capiOk','1');s.removeItem('capiOk');return s}catch{try{if(s&&s.length)return s}catch{}}
+let d={};try{if(window.name.startsWith('capi:'))d=JSON.parse(window.name.slice(5))||{}}catch{}const g=()=>{try{window.name='capi:'+JSON.stringify(d)}catch{}};
+return new Proxy(d,{set(o,k,v){o[k]=String(v);g();return true},deleteProperty(o,k){delete o[k];g();return true}})})(),SEMMEM=(()=>{try{return LS!==window.localStorage}catch{return true}})();
+const LANG=LS.capiLang==='pt'?'pt':'en';if(LANG==='pt')document.documentElement.lang='pt-BR'</script>
 <title>Coach Capi</title>
 <style>
 :root{color-scheme:dark;--fundo:#302e2b;--carta:#262522;--alto:#3b3936;--tinta:#f3f1ee;--fraco:#b8b4ae;--linha:#47443f;--capi:#a87045;--acao:#5d9438;--acao2:#457024;--clara:#ebecd0;--escura:#739552;--marca:#f4ef4a;--alto2:#4b4844;--marcado:#565248;--escolha:#2b3324;--avisof:#5b2a26;--balao:#fff;
@@ -124,8 +127,9 @@ body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}footer{padding-top:
 header .ico{width:44px;height:46px}#voltar{order:-1;width:44px;height:46px;padding:0;justify-content:center}#voltar span{display:none}#voltar .ic{width:26px;height:26px}#voltar:not([hidden])~#casa svg,header:has(#voltar:not([hidden])) #casa svg{display:none}#casa{min-height:46px}
 .lances button{min-height:44px;padding:8px}.lances span{padding:10px 0}#lances{max-height:190px!important}.nav .b{min-height:50px}.linhas button{grid-template-columns:70px 1fr;gap:2px 10px;padding:10px 12px;min-height:58px}.linhas button>.fraco{grid-column:2}.linhas .dl{width:44px;padding:0}#linhaGraf{grid-template-columns:50px 1fr}
 .mesa.jogando #lado{order:3}.modo{align-items:stretch;flex-direction:column}.mais{padding:2px 12px}.mais .duas>div{padding:12px 10px}#bLivre{width:100%}summary{list-style:none;justify-content:space-between;gap:12px}summary::-webkit-details-marker{display:none}summary::after{content:'';flex:none;width:9px;height:9px;margin:0 6px 4px 0;border:solid var(--fraco);border-width:0 2px 2px 0;transform:rotate(45deg)}[open]>summary::after{transform:rotate(-135deg);margin-bottom:-4px}.numeros{grid-template-columns:1fr 1fr}.plano li{flex-direction:column;align-items:stretch;gap:10px}.continua{flex-wrap:wrap}.continua .b{flex:1 0 100%}.duas .cartao{padding:14px 12px}.bar{grid-template-columns:118px 1fr 26px}}
+#idi{font-weight:800;font-size:15px;color:var(--fraco)}#idi:hover{color:var(--tinta)}@media(max-width:480px){header{gap:1px}#idi{font-size:16px}}@media(max-width:350px){#casa{font-size:0}#casa svg{display:block!important}}
 </style></head><body>
-<div id="pag"><header><button id="casa"><span id="logo"></span>Coach Capi</button><nav aria-label="Main"><button data-ir="preparo">Play</button><button data-ir="busca">Review</button><button data-ir="treinar">Practice</button></nav><button id="paleta" class="ico" title="Board and pieces" aria-label="Board and pieces"></button><button id="tema" class="ico"></button><button id="som" class="ico"></button><button id="voltar" hidden aria-label="Back"><svg class="ic traco" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>Back</span></button></header>
+<div id="pag"><header><button id="casa"><span id="logo"></span>Coach Capi</button><nav aria-label="Main"><button data-ir="preparo">Play</button><button data-ir="busca">Review</button><button data-ir="treinar">Practice</button></nav><button id="paleta" class="ico" title="Board and pieces" aria-label="Board and pieces"></button><button id="tema" class="ico"></button><button id="som" class="ico"></button><button id="idi" class="ico"></button><button id="voltar" hidden aria-label="Back"><svg class="ic traco" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>Back</span></button></header>
 <main>
 <section id="inicio">
   <div class="cab"><span id="capiGrande"></span><h1>What will it be today?</h1></div>
@@ -135,6 +139,7 @@ header .ico{width:44px;height:46px}#voltar{order:-1;width:44px;height:46px;paddi
     <button class="porta" data-ir="treinar"><span id="pTreinar"></span><span><strong>Practice</strong><span class="fraco">Puzzles by theme, plus your own mistakes.</span></span><em>›</em></button>
   </div>
   <button class="liso" data-ir="dados" id="bDados">My data: saved games and backup</button>
+  <p class="cartao" id="semMem" hidden>This browser is not letting me save anything. You can still use it, but progress is lost when you close the tab.</p>
   <div class="idioma" role="group" aria-label="Language"><button data-lang="en" lang="en">English</button><button data-lang="pt" lang="pt-BR">Português</button></div>
 </section>
 <section id="treinar" hidden><h1>Practice</h1>
@@ -244,7 +249,7 @@ SOFTWARE.</pre></details><details><summary>GPLv3 text</summary><pre id="gpl"></p
 <dialog id="dExp" aria-labelledby="tExp"><div class="dCab"><h2 id="tExp">Export</h2><button class="b" data-fecha>Close</button></div>
   <button class="b p g" id="expArq">Download the game (PGN)</button><button class="b g" id="expTxt">Copy the game</button><button class="b g" id="expFen">Copy this position (FEN)</button><p class="peq" id="msgExp" aria-live="polite"></p><p class="fraco peq">The PGN opens on Chess.com, on Lichess and here.</p></dialog>
 <footer>Don't use it during real games: that's cheating. <button class="liso" id="bLic">Licenses and credits</button></footer>
-</div><template id="pagPt"><header><button id="casa"><span id="logo"></span>Coach Capi</button><nav aria-label="Principal"><button data-ir="preparo">Jogar</button><button data-ir="busca">Revisar</button><button data-ir="treinar">Treinar</button></nav><button id="paleta" class="ico" title="Tabuleiro e peças" aria-label="Tabuleiro e peças"></button><button id="tema" class="ico"></button><button id="som" class="ico"></button><button id="voltar" hidden aria-label="Voltar"><svg class="ic traco" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>Voltar</span></button></header>
+</div><template id="pagPt"><header><button id="casa"><span id="logo"></span>Coach Capi</button><nav aria-label="Principal"><button data-ir="preparo">Jogar</button><button data-ir="busca">Revisar</button><button data-ir="treinar">Treinar</button></nav><button id="paleta" class="ico" title="Tabuleiro e peças" aria-label="Tabuleiro e peças"></button><button id="tema" class="ico"></button><button id="som" class="ico"></button><button id="idi" class="ico"></button><button id="voltar" hidden aria-label="Voltar"><svg class="ic traco" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>Voltar</span></button></header>
 <main>
 <section id="inicio">
   <div class="cab"><span id="capiGrande"></span><h1>O que vai ser hoje?</h1></div>
@@ -254,6 +259,7 @@ SOFTWARE.</pre></details><details><summary>GPLv3 text</summary><pre id="gpl"></p
     <button class="porta" data-ir="treinar"><span id="pTreinar"></span><span><strong>Treinar</strong><span class="fraco">Puzzles por tema e os teus próprios erros.</span></span><em>›</em></button>
   </div>
   <button class="liso" data-ir="dados" id="bDados">Meus dados: partidas salvas e reserva</button>
+  <p class="cartao" id="semMem" hidden>Este navegador não tá deixando guardar nada. Dá pra usar normal, mas o progresso some quando tu fechar a aba.</p>
   <div class="idioma" role="group" aria-label="Idioma"><button data-lang="en" lang="en">English</button><button data-lang="pt" lang="pt-BR">Português</button></div>
 </section>
 <section id="treinar" hidden><h1>Treinar</h1>
@@ -303,7 +309,7 @@ SOFTWARE.</pre></details><details><summary>GPLv3 text</summary><pre id="gpl"></p
     <div class="nivel" id="nivelJogo" hidden><label for="ratingJogo">Rating da Capi<output id="outRatingJ"></output></label><button type="button" class="b" data-r="-100" aria-label="Diminuir">−</button><input type="range" id="ratingJogo" min="400" max="2400" step="100"><button type="button" class="b" data-r="100" aria-label="Aumentar">+</button></div>
     <div class="lances" id="lances"></div>
     <div id="linhaGraf"><button class="b p" id="tocaG"></button><svg class="graf" id="graf" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg></div>
-    <div class="nav" id="nav"><button class="b" id="nIni" data-v="ini" aria-label="Início"></button><button class="b" id="nAnt" data-v="-1" aria-label="Voltar um lance"></button><button class="b p" id="tocaN"></button><button class="b" id="nProx" data-v="1" aria-label="Avançar um lance"></button><button class="b" id="nFim" data-v="fim" aria-label="Fim"></button><button class="b" id="vel" aria-label="Velocidade do play" title="Velocidade"></button></div>
+    <div class="nav" id="nav"><button class="b" id="nIni" data-v="ini" aria-label="Início"></button><button class="b" id="nAnt" data-v="-1" aria-label="Voltar um lance"></button><button class="b p" id="tocaN"></button><button class="b" id="nProx" data-v="1" aria-label="Avançar um lance"></button><button class="b" id="nFim" data-v="fim" aria-label="Fim"></button><button class="b" id="vel" aria-label="Velocidade" title="Velocidade"></button></div>
     <div class="ferr"><button id="fEle" aria-pressed="false" hidden>Jogar por ele</button><button id="fTesta" title="Testar ideias a partir daqui">Testar daqui</button><button id="fVira" aria-pressed="false">Inverter</button><button id="fVisual" title="Tabuleiro e peças">Visual</button><button id="fExp">Exportar</button></div></div>
 </div></section>
 <section id="relatorio" hidden></section>
@@ -5154,7 +5160,7 @@ async function emParalelo(itens, faz, vale) {
 
 // ---------- buscar partidas ----------
 async function pega(url, opt) {
-  let r; try { r = await fetch(url, opt); } catch { throw Object.assign(new Error('Não consegui acessar o site. Vê se a internet tá funcionando. Se estiver, usa o arquivo de partidas aqui embaixo.'), { arquivo: true }); }
+  let r; try { r = await fetch(url, opt); } catch { try { if (!navigator.onLine) throw 0; await new Promise(k => setTimeout(k, 1200)); r = await fetch(url, opt); } catch { throw Object.assign(new Error(navigator.onLine ? 'O site não deixou buscar agora. Às vezes ele barra por um tempo. Tenta de novo daqui a pouco, ou usa o arquivo de partidas aqui embaixo.' : 'Tu tá sem internet. Pra buscar partidas precisa dela, mas jogar e treinar funcionam assim mesmo.'), { arquivo: navigator.onLine }); } }
   if (r.status === 404) throw new Error('Não achei esse usuário. Confere se escreveu certinho e se o site é esse mesmo.');
   if (r.status === 429) throw new Error('O site pediu pra esperar um pouco. Tenta de novo em um minuto.');
   if (!r.ok) throw new Error('O site respondeu com erro. Tenta de novo daqui a pouco.');
@@ -5212,7 +5218,7 @@ addEventListener('popstate', e => {
 });
 $('casa').onclick = () => { larga(); ir('inicio'); };
 for (const b of document.querySelectorAll('[data-ir]')) b.onclick = () => vai(b.dataset.ir);
-try { const s = JSON.parse(localStorage.capi || '{}'); if (s.u) { $('usuario').value = s.u; document.querySelector(`[name=site][value=${s.site === 'lichess' ? 'lichess' : 'chesscom'}]`).checked = true; } } catch {}
+try { const s = JSON.parse(LS.capi || '{}'); if (s.u) { $('usuario').value = s.u; document.querySelector(`[name=site][value=${s.site === 'lichess' ? 'lichess' : 'chesscom'}]`).checked = true; } } catch {}
 const mostraErro = m => { $('erroBusca').hidden = !m; $('erroBusca').textContent = m || ''; };
 $('fBusca').onsubmit = async e => {
   e.preventDefault(); const u = $('usuario').value.trim(), site = document.querySelector('[name=site]:checked').value; if (!u) return;
@@ -5220,7 +5226,7 @@ $('fBusca').onsubmit = async e => {
   try {
     const achou = await buscar(site, u); if (minha !== corrida) throw 0;
     if (!achou.length) throw new Error('Esse usuário existe, mas não achei partidas recentes dele.');
-    partidas = achou; usuario = u; origem = { u, site }; $('estLista').textContent = ''; tituloL = `Partidas de ${u}`; try { localStorage.capi = JSON.stringify({ u, site }); } catch {}
+    partidas = achou; usuario = u; origem = { u, site }; $('estLista').textContent = ''; tituloL = `Partidas de ${u}`; try { LS.capi = JSON.stringify({ u, site }); } catch {}
     if (mesmo(origem, perfil())) { tituloL = 'Minhas partidas'; guardaCache(); } listar();
   } catch (x) { if (x) mostraErro(x.message); if (x.arquivo) $('importar').open = true; }
   $('bBusca').disabled = false; $('bBusca').textContent = 'Buscar partidas';
@@ -5250,7 +5256,8 @@ $('bPgn').onclick = () => $('pgn').value.trim() && importar($('pgn').value);
 $('arq').onchange = async e => { const f = e.target.files[0]; if (f) importar(await f.text()); e.target.value = ''; };
 addEventListener('dragover', e => e.preventDefault());
 addEventListener('drop', async e => { e.preventDefault(); const f = e.dataTransfer.files[0]; if (f && onde === 'busca') importar(await f.text()); });
-$('exemplo').onclick = () => abrir(daPgn(`[White "Paul Morphy"]\n[Black "Duque e Conde"]\n[Date "1858.11.02"]\n[Result "1-0"]\n\n1. e4 e5 2. Nf3 d6 3. d4 Bg4 4. dxe5 Bxf3 5. Qxf3 dxe5 6. Bc4 Nf6 7. Qb3 Qe7 8. Nc3 c6 9. Bg5 b5 10. Nxb5 cxb5 11. Bxb5+ Nbd7 12. O-O-O Rd8 13. Rxd7 Rxd7 14. Rd1 Qe6 15. Bxd7+ Nxd7 16. Qb8+ Nxb8 17. Rd8# 1-0`, '', { cor: 'b', exemplo: true }));
+$('exemplo').onclick = () => abrir(doExemplo());
+const doExemplo = () => daPgn(`[White "Paul Morphy"]\n[Black "Duque e Conde"]\n[Date "1858.11.02"]\n[Result "1-0"]\n\n1. e4 e5 2. Nf3 d6 3. d4 Bg4 4. dxe5 Bxf3 5. Qxf3 dxe5 6. Bc4 Nf6 7. Qb3 Qe7 8. Nc3 c6 9. Bg5 b5 10. Nxb5 cxb5 11. Bxb5+ Nbd7 12. O-O-O Rd8 13. Rxd7 Rxd7 14. Rd1 Qe6 15. Bxd7+ Nxd7 16. Qb8+ Nxb8 17. Rd8# 1-0`, '', { cor: 'b', exemplo: true });
 
 // ---------- análise ----------
 async function analisar(g, ms, passo, vale) {
@@ -5325,7 +5332,7 @@ function capturadas(c) {
   }
 }
 // Som feito na hora, sem arquivo: "toc" curto de madeira e sino baixinho, tudo passando por um filtro que tira o chiado.
-let audio, saida, mudo = false; try { mudo = localStorage.capiMudo === '1'; } catch {}
+let audio, saida, mudo = false; try { mudo = LS.capiMudo === '1'; } catch {}
 function ligaSaida(ctx) { const f = ctx.createBiquadFilter(), g = ctx.createGain(); f.type = 'lowpass'; f.frequency.value = 3200; g.gain.value = .55; f.connect(g).connect(ctx.destination); return f; }
 function toque(ctx, out, tipo, t0 = ctx.currentTime) {
   const nota = (f, em, dur, vol) => { const o = ctx.createOscillator(), g = ctx.createGain(), t = t0 + em; o.type = 'sine'; o.frequency.value = f; g.gain.setValueAtTime(.0001, t); g.gain.linearRampToValueAtTime(vol, t + .004); g.gain.exponentialRampToValueAtTime(.0001, t + dur); o.connect(g).connect(out); o.start(t); o.stop(t + dur + .02); };
@@ -5340,10 +5347,10 @@ const som = san => efeito(san.includes('#') ? 'mate' : san.includes('+') ? 'xequ
 const IC = { ini: 'M5 5h3v14H5zM20 5v14L9 12z', ant: 'M16 4v16L6 12z', play: 'M7 4v16l13-8z', pausa: 'M6 4h4v16H6zM14 4h4v16h-4z', prox: 'M8 4v16l10-8z', fim: 'M16 5h3v14h-3zM4 5v14l11-7z', som: 'M4 9h4l5-5v16l-5-5H4zM16 8q3 4 0 8M18.500 5q5.500 7 0 14', mudo: 'M4 9h4l5-5v16l-5-5H4zM16 9l5 6M21 9l-5 6', lua: 'M20 14.500A8.500 8.500 0 0 1 9.500 4 8.500 8.500 0 1 0 20 14.500z', sol: 'M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zM12 1v3M12 20v3M1 12h3M20 12h3M4.200 4.200l2.100 2.100M17.700 17.700l2.100 2.100M19.800 4.200l-2.100 2.100M6.300 17.700l-2.100 2.100' };
 const ic = n => `<svg class="ic ${/som|mudo|sol/.test(n) ? 'traco' : ''}" viewBox="0 0 24 24" aria-hidden="true"><path d="${IC[n]}"/></svg>`;
 const pintaSom = () => { $('som').innerHTML = ic(mudo ? 'mudo' : 'som'); $('som').setAttribute('aria-label', mudo ? 'Ligar o som' : 'Desligar o som'); $('som').title = mudo ? 'Ligar o som' : 'Desligar o som'; }; pintaSom();
-$('som').onclick = () => { mudo = !mudo; try { localStorage.capiMudo = mudo ? '1' : '0'; } catch {} pintaSom(); efeito('lance'); };
-let claro = false; try { claro = localStorage.capiTema === 'claro'; } catch {}
+$('som').onclick = () => { mudo = !mudo; try { LS.capiMudo = mudo ? '1' : '0'; } catch {} pintaSom(); efeito('lance'); };
+let claro = false; try { claro = LS.capiTema === 'claro'; } catch {}
 const pintaTema = () => { document.documentElement.dataset.tema = claro ? 'claro' : 'escuro'; const r = claro ? 'Usar modo escuro' : 'Usar modo claro'; $('tema').innerHTML = ic(claro ? 'lua' : 'sol'); $('tema').title = r; $('tema').setAttribute('aria-label', r); document.querySelector('meta[name=theme-color]').content = claro ? '#ffffff' : '#262522'; }; pintaTema();
-$('tema').onclick = () => { claro = !claro; try { localStorage.capiTema = claro ? 'claro' : 'escuro'; } catch {} pintaTema(); };
+$('tema').onclick = () => { claro = !claro; try { LS.capiTema = claro ? 'claro' : 'escuro'; } catch {} pintaTema(); };
 
 // ---------- play da revisão ----------
 let relogio = null, vel = 1;
@@ -5626,8 +5633,8 @@ function raioX(fen, marcas) { for (const x of C.perigos(fen)) marcas[x.square] =
 // ---------- treino do dia (repetição espaçada) ----------
 const DIA = 864e5, ESPERA = [1, 2, 4, 8, 16, 30];
 const hoje = () => new Date().setHours(0, 0, 0, 0);
-const ler = (k, v) => { try { return JSON.parse(localStorage[k]) ?? v; } catch { return v; } };
-const gravar = (k, v) => { try { localStorage[k] = JSON.stringify(v); return true; } catch { return false; } };
+const ler = (k, v) => { try { return JSON.parse(LS[k]) ?? v; } catch { return v; } };
+const gravar = (k, v) => { try { LS[k] = JSON.stringify(v); return true; } catch { return false; } };
 function carta(g, k) {
   const x = g.an[k], l = g.part.lances[k], a = g.part.lances[k - 1];
   return { g, k, cor: g.cor, fen: l.before, jogou: C.sanPt(l.san), ant: a ? a.from + a.to : null, melhor: x.melhor, melhorSan: x.melhorSan, melhorFala: x.melhorFala, porque: x.porque, texto: x.texto, tipo: x.tipo, idi: LANG, linha: g.av[k].linha, antes: x.antes, perda: x.perda, contra: 'Partida contra ' + (g.cor === 'w' ? g.p : g.b), rival: g.cor === 'w' ? g.p : g.b };
@@ -5668,7 +5675,7 @@ function evolucao(R, gs) {
 const TABS = { verde: ['Verde', '#ebecd0', '#739552'], madeira: ['Madeira', '#edd6b0', '#b88762', 1], nogueira: ['Nogueira', '#d8b48a', '#7d4f33', 1], azul: ['Azul', '#eae9d2', '#4b7399'], gelo: ['Gelo', '#e4edf3', '#8fb2c9'], roxo: ['Roxo', '#efeaf6', '#8876b5'], rosa: ['Rosa', '#fbeaee', '#dd8fa5'], cinza: ['Cinza', '#dcdcdc', '#8a8d90'], noite: ['Noite', '#8b93a3', '#4a5264'] };
 const JOGOS = { capi: 'Capi', rhosgfx: 'Madeira', celtic: 'Celta', fantasy: 'Fantasia', cburnett: 'Clássica', merida: 'Livro' };
 const visual = { tab: 'verde', pec: 'capi', clara: '#f0e0c0', escura: '#5b8a8a' };
-try { const s = JSON.parse(localStorage.capiVisual || '{}'), cor = /^#[0-9a-f]{6}$/i; if (TABS[s.tab] || s.tab === 'meu') visual.tab = s.tab; if (JOGOS[s.pec]) visual.pec = s.pec; if (cor.test(s.clara)) visual.clara = s.clara; if (cor.test(s.escura)) visual.escura = s.escura; } catch {}
+try { const s = JSON.parse(LS.capiVisual || '{}'), cor = /^#[0-9a-f]{6}$/i; if (TABS[s.tab] || s.tab === 'meu') visual.tab = s.tab; if (JOGOS[s.pec]) visual.pec = s.pec; if (cor.test(s.clara)) visual.clara = s.clara; if (cor.test(s.escura)) visual.escura = s.escura; } catch {}
 const VEIO = 'repeating-linear-gradient(92deg,#0000 0 7px,#5a2d0a14 7px 8px,#0000 8px 17px,#fff1 17px 19px,#0000 19px 26px)';
 const coresDe = k => k === 'meu' ? ['Minhas cores', visual.clara, visual.escura] : TABS[k];
 let virado = false;
@@ -5731,7 +5738,7 @@ $('proArq').onchange = async e => {
   try { if (f.size > 5e6) throw 0; chega = confere(await f.text()); } catch { return $('msgPro').textContent = 'Esse arquivo não é um progresso do Coach Capi, ou tá estragado. Nada mudou.'; }
   $('msgPro').textContent = `Esse arquivo tem nível ${chega.capiPz?.r ?? 800} e ${plural(Object.keys(chega.capiBaralho || {}).length, 'erro salvo', 'erros salvos')}. Ele substitui o progresso deste aparelho.`; $('proConf').hidden = false; $('proConf').scrollIntoView({ block: 'center' });
 };
-$('proTroca').onclick = () => { if (!chega) return; for (const k of GUARDA) { try { delete localStorage[k]; } catch {} if (chega[k]) gravar(k, chega[k]); } location.reload(); };
+$('proTroca').onclick = () => { if (!chega) return; for (const k of GUARDA) { try { delete LS[k]; } catch {} if (chega[k]) gravar(k, chega[k]); } location.reload(); };
 $('proNao').onclick = () => { chega = null; $('proConf').hidden = true; $('msgPro').textContent = 'Nada mudou.'; };
 pintaVisual();
 
@@ -5746,7 +5753,7 @@ function registrar(g, q) {
 const doGuardado = x => Object.assign(daPgn(x.pgn, '', { cor: x.cor }), x.trap ? { trap: x.trap } : {});
 const deCapi = () => ler('capiJogos', []).map(doGuardado).reverse();
 function guardaAtual(j) {
-  if (j.fim || !j.hist.length) return void delete localStorage.capiAtual;
+  if (j.fim || !j.hist.length) return void delete LS.capiAtual;
   gravar('capiAtual', { cor: j.cor, rating: j.rating, pers: j.pers, avisa: j.avisa, conta: j.conta, fen0: j.fen0, id: j.id, ...(j.valer ? { rel: { base: j.valer.base, inc: j.valer.inc, w: sobra(j, 'w'), b: sobra(j, 'b') } } : {}), l: j.hist.map(h => h.clk != null ? [h.m.san, h.trap || null, h.clk] : h.trap ? [h.m.san, h.trap] : [h.m.san]) });
 }
 function guardaFim(j) {
@@ -5757,7 +5764,7 @@ function pintaContinua() {
   const s = ler('capiAtual', null), ok = s && Bot.PERS[s.pers] && s.l?.length; $('continua').hidden = !ok;
   if (ok) $('txtCont').textContent = `Tua partida contra ${Bot.PERS[s.pers].nome} ${s.rating} parou no lance ${Math.ceil(s.l.length / 2)}.`;
 }
-$('bCont').onclick = () => { const s = ler('capiAtual', null); try { comecarJogo(s.cor, s.rating, s.fen0, null, s.pers, s.avisa, s); } catch { delete localStorage.capiAtual; larga(); ir('preparo'); pintaContinua(); } };
+$('bCont').onclick = () => { const s = ler('capiAtual', null); try { comecarJogo(s.cor, s.rating, s.fen0, null, s.pers, s.avisa, s); } catch { delete LS.capiAtual; larga(); ir('preparo'); pintaContinua(); } };
 
 // ---------- lista de partidas ----------
 const ESTRELA = '<svg class="ic traco" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.500l2.600 5.400 5.900.8-4.300 4.100 1 5.900-5.200-2.800-5.200 2.800 1-5.900L3.500 9.700l5.900-.8z"/></svg>';
@@ -5836,7 +5843,7 @@ function plano(R, gs, A) {
 // ---------- meus dados ----------
 let guardadas = [];
 function telaDados() {
-  const h = ler('capiHist', []), z = notaPz(), er = Object.values(ler('capiBaralho', {})), kb = Object.keys(localStorage).filter(k => k.startsWith('capi')).reduce((s, k) => s + (k.length + localStorage[k].length) * 2, 0) / 1024;
+  const h = ler('capiHist', []), z = notaPz(), er = Object.values(ler('capiBaralho', {})), kb = Object.keys(LS).filter(k => k.startsWith('capi')).reduce((s, k) => s + (k.length + LS[k].length) * 2, 0) / 1024;
   guardadas = h.map(doGuardado).reverse(); const c = ler('capiJogos', []);
   $('numeros').innerHTML = [[h.length, h.length === 1 ? 'partida analisada' : 'partidas analisadas'], [c.length, c.length === 1 ? 'jogada contra a Capi' : 'jogadas contra a Capi'], [er.length, er.length === 1 ? 'erro salvo pra treinar' : 'erros salvos pra treinar'], [z.n, `${z.n === 1 ? 'puzzle feito' : 'puzzles feitos'}, nível ${z.r}`]].map(([n, t]) => `<div><b>${n}</b><span>${t}</span></div>`).join('');
   $('espaco').textContent = `Ocupa ${kb < 1024 ? Math.max(1, Math.round(kb)) + ' KB' : (kb / 1024).toFixed(1).replace('.', ',') + ' MB'} neste navegador. Guardo as últimas ${GUARDA_MAX} analisadas e todas as favoritas. Também guardo teu visual, o som e o último usuário buscado. Nada disso vai pra internet.`;
@@ -5845,7 +5852,7 @@ function telaDados() {
 $('todasPgn').onclick = () => { const v = new Set(), t = [...ler('capiHist', []), ...favs(), ...ler('capiJogos', [])].map(x => x.pgn.trim()).filter(p => !v.has(p) && v.add(p)); baixar('coach-capi-partidas.pgn', t.join('\n\n\n') + '\n', 'application/x-chess-pgn'); };
 $('apaga').onclick = () => { $('apagaConf').hidden = false; $('apagaConf').scrollIntoView({ block: 'center' }); };
 $('apagaNao').onclick = () => { $('apagaConf').hidden = true; };
-$('apagaSim').onclick = () => { for (const k of Object.keys(localStorage)) if (k.startsWith('capi') && k !== 'capiLang') delete localStorage[k]; location.reload(); };
+$('apagaSim').onclick = () => { for (const k of Object.keys(LS)) if (k.startsWith('capi') && k !== 'capiLang') delete LS[k]; location.reload(); };
 
 // ---------- meu perfil (sem login: só o nome, guardado aqui) ----------
 let origem = null;
@@ -5871,7 +5878,7 @@ $('bPerfil').onclick = () => { gravar('capiPerfil', origem); guardaCache(); titu
 $('bOutra').onclick = () => { larga(); ir('busca'); };
 $('bCapi2').onclick = () => $('bCapiL').click();
 $('abrePerfil').onclick = () => vai('busca');
-$('tiraPerfil').onclick = () => { delete localStorage.capiPerfil; delete localStorage.capiCache; pintaBusca(); };
+$('tiraPerfil').onclick = () => { delete LS.capiPerfil; delete LS.capiCache; pintaBusca(); };
 
 // ---------- puzzles ----------
 const TEMA = { misto: ['Variados', 'Um pouco de tudo'], mateIn1: ['Mate em 1', 'Acaba agora'], mateIn2: ['Mate em 2', 'Dois lances e fim'], hangingPiece: ['Peça sem defesa', 'Come o que tá de graça'], fork: ['Golpe duplo', 'Ataca duas de uma vez'], pin: ['Peça presa', 'Ela não pode sair'], skewer: ['Espeto', 'A da frente sai, a de trás cai'], discoveredAttack: ['Ataque descoberto', 'Uma sai, a outra ataca'], backRankMate: ['Última fileira', 'O rei sem saída'], trappedPiece: ['Peça encurralada', 'Fecha todas as casas'], defensiveMove: ['Defesa', 'Acha o lance que salva'], endgame: ['Finais', 'Poucas peças, muita precisão'] };
@@ -6344,8 +6351,22 @@ function ligaEvo(raiz) {
 ouvirLista($('linhas'), () => mostradas); ouvirLista($('linhasD'), () => mostradasD);
 if (matchMedia('(display-mode: standalone)').matches) navigator.storage?.persist?.().catch(() => {});
 $('gpl').textContent = GPL;
-for (const b of document.querySelectorAll('[data-lang]')) { b.setAttribute('aria-pressed', b.dataset.lang === LANG); b.onclick = () => { if (b.dataset.lang === LANG) return; try { localStorage.capiLang = b.dataset.lang; } catch {} location.reload(); }; }
+function trocaIdioma(l) {
+  if (l === LANG) return; const v = { t: onde };
+  if (jogo && !jogo.fim && jogo.hist.length) { guardaAtual(jogo); v.t = 'jogo'; }
+  else if (livre) { v.t = 'livre'; v.fen = fenTela; }
+  else if (puz) { v.t = 'puz'; v.cat = puz.cat; }
+  else if (onde === 'revisao' && J?.part && !treino && J.an) { v.i = i; v.g = J.exemplo ? 'exemplo' : { pgn: J.pgn, cor: J.cor, ...(J.trap ? { trap: J.trap } : {}) }; }
+  else if (onde === 'revisao') v.t = jogo ? 'preparo' : 'treinar';
+  else if (onde === 'relatorio' || onde === 'lista') v.t = 'busca';
+  LS.capiLang = l; gravar('capiVolta', v); location.reload();
+}
+for (const b of document.querySelectorAll('[data-lang]')) { b.setAttribute('aria-pressed', b.dataset.lang === LANG); b.onclick = () => trocaIdioma(b.dataset.lang); }
+$('idi').textContent = LANG === 'pt' ? 'EN' : 'PT'; $('idi').lang = LANG === 'pt' ? 'en' : 'pt-BR'; $('idi').title = LANG === 'pt' ? 'Switch to English' : 'Mudar pra português'; $('idi').setAttribute('aria-label', $('idi').title); $('idi').onclick = () => trocaIdioma(LANG === 'pt' ? 'en' : 'pt');
+$('semMem').hidden = !SEMMEM;
 casa();
+{ const v = ler('capiVolta', null); delete LS.capiVolta;
+  try { if (v?.t === 'jogo') $('bCont').click(); else if (v?.t === 'livre') abreLivre(v.fen); else if (v?.t === 'puz') abrePuz(v.cat); else if (v?.g) { const g = v.g === 'exemplo' ? doExemplo() : doGuardado(v.g); abrir(g, v.i || 0); } else if (['preparo', 'busca', 'treinar', 'dados'].includes(v?.t)) ir(v.t); } catch { larga(); ir('inicio'); } }
 window.CapiTeste = { tira, varia, FALAS, COMENTA, capi,  get livre() { return livre; }, abreLivre, blocoEvo, guardaAv, abreAv, relNovo, set pedeRel(v) { pedeRel = v; },  get onde() { return onde; }, ler, gravar, listar, lerAberturas, set titulo(v) { tituloL = v; }, set usuario(v) { usuario = v; }, get partidas() { return partidas; },  confere, pgnTela, virar, get fenTela() { return fenTela; }, get virado() { return virado; },  abrePuz, get puz() { return puz; }, get tocando() { return !!relogio; }, get i() { return i; }, get seq() { return seq; }, toque, ligaSaida,  comecarJogo, get jogo() { return jogo; }, casa,  Motor, abrir, relatar, daPgn, get J() { return J; }, get treino() { return treino; }, set partidas(v) { partidas = v; } };
 })();
 
@@ -6457,7 +6478,7 @@ async function emParalelo(itens, faz, vale) {
 
 // ---------- buscar partidas ----------
 async function pega(url, opt) {
-  let r; try { r = await fetch(url, opt); } catch { throw Object.assign(new Error("I couldn't reach the site. Check your internet. If it's working, use a games file below."), { arquivo: true }); }
+  let r; try { r = await fetch(url, opt); } catch { try { if (!navigator.onLine) throw 0; await new Promise(k => setTimeout(k, 1200)); r = await fetch(url, opt); } catch { throw Object.assign(new Error(navigator.onLine ? "The site didn't allow the search right now. Sometimes it blocks for a while. Try again later, or use a games file below." : "You're offline. Searching for games needs internet, but playing and practicing still work."), { arquivo: navigator.onLine }); } }
   if (r.status === 404) throw new Error("I couldn't find that user. Check the spelling and the site.");
   if (r.status === 429) throw new Error('The site asked us to wait a bit. Try again in a minute.');
   if (!r.ok) throw new Error('The site answered with an error. Try again in a while.');
@@ -6515,7 +6536,7 @@ addEventListener('popstate', e => {
 });
 $('casa').onclick = () => { larga(); ir('inicio'); };
 for (const b of document.querySelectorAll('[data-ir]')) b.onclick = () => vai(b.dataset.ir);
-try { const s = JSON.parse(localStorage.capi || '{}'); if (s.u) { $('usuario').value = s.u; document.querySelector(`[name=site][value=${s.site === 'lichess' ? 'lichess' : 'chesscom'}]`).checked = true; } } catch {}
+try { const s = JSON.parse(LS.capi || '{}'); if (s.u) { $('usuario').value = s.u; document.querySelector(`[name=site][value=${s.site === 'lichess' ? 'lichess' : 'chesscom'}]`).checked = true; } } catch {}
 const mostraErro = m => { $('erroBusca').hidden = !m; $('erroBusca').textContent = m || ''; };
 $('fBusca').onsubmit = async e => {
   e.preventDefault(); const u = $('usuario').value.trim(), site = document.querySelector('[name=site]:checked').value; if (!u) return;
@@ -6523,7 +6544,7 @@ $('fBusca').onsubmit = async e => {
   try {
     const achou = await buscar(site, u); if (minha !== corrida) throw 0;
     if (!achou.length) throw new Error("That user exists, but I couldn't find recent games.");
-    partidas = achou; usuario = u; origem = { u, site }; $('estLista').textContent = ''; tituloL = `${u}'s games`; try { localStorage.capi = JSON.stringify({ u, site }); } catch {}
+    partidas = achou; usuario = u; origem = { u, site }; $('estLista').textContent = ''; tituloL = `${u}'s games`; try { LS.capi = JSON.stringify({ u, site }); } catch {}
     if (mesmo(origem, perfil())) { tituloL = 'My games'; guardaCache(); } listar();
   } catch (x) { if (x) mostraErro(x.message); if (x.arquivo) $('importar').open = true; }
   $('bBusca').disabled = false; $('bBusca').textContent = 'Find games';
@@ -6553,7 +6574,8 @@ $('bPgn').onclick = () => $('pgn').value.trim() && importar($('pgn').value);
 $('arq').onchange = async e => { const f = e.target.files[0]; if (f) importar(await f.text()); e.target.value = ''; };
 addEventListener('dragover', e => e.preventDefault());
 addEventListener('drop', async e => { e.preventDefault(); const f = e.dataTransfer.files[0]; if (f && onde === 'busca') importar(await f.text()); });
-$('exemplo').onclick = () => abrir(daPgn(`[White "Paul Morphy"]\n[Black "Duke and Count"]\n[Date "1858.11.02"]\n[Result "1-0"]\n\n1. e4 e5 2. Nf3 d6 3. d4 Bg4 4. dxe5 Bxf3 5. Qxf3 dxe5 6. Bc4 Nf6 7. Qb3 Qe7 8. Nc3 c6 9. Bg5 b5 10. Nxb5 cxb5 11. Bxb5+ Nbd7 12. O-O-O Rd8 13. Rxd7 Rxd7 14. Rd1 Qe6 15. Bxd7+ Nxd7 16. Qb8+ Nxb8 17. Rd8# 1-0`, '', { cor: 'b', exemplo: true }));
+$('exemplo').onclick = () => abrir(doExemplo());
+const doExemplo = () => daPgn(`[White "Paul Morphy"]\n[Black "Duke and Count"]\n[Date "1858.11.02"]\n[Result "1-0"]\n\n1. e4 e5 2. Nf3 d6 3. d4 Bg4 4. dxe5 Bxf3 5. Qxf3 dxe5 6. Bc4 Nf6 7. Qb3 Qe7 8. Nc3 c6 9. Bg5 b5 10. Nxb5 cxb5 11. Bxb5+ Nbd7 12. O-O-O Rd8 13. Rxd7 Rxd7 14. Rd1 Qe6 15. Bxd7+ Nxd7 16. Qb8+ Nxb8 17. Rd8# 1-0`, '', { cor: 'b', exemplo: true });
 
 // ---------- análise ----------
 async function analisar(g, ms, passo, vale) {
@@ -6628,7 +6650,7 @@ function capturadas(c) {
   }
 }
 // Som feito na hora, sem arquivo: "toc" curto de madeira e sino baixinho, tudo passando por um filtro que tira o chiado.
-let audio, saida, mudo = false; try { mudo = localStorage.capiMudo === '1'; } catch {}
+let audio, saida, mudo = false; try { mudo = LS.capiMudo === '1'; } catch {}
 function ligaSaida(ctx) { const f = ctx.createBiquadFilter(), g = ctx.createGain(); f.type = 'lowpass'; f.frequency.value = 3200; g.gain.value = .55; f.connect(g).connect(ctx.destination); return f; }
 function toque(ctx, out, tipo, t0 = ctx.currentTime) {
   const nota = (f, em, dur, vol) => { const o = ctx.createOscillator(), g = ctx.createGain(), t = t0 + em; o.type = 'sine'; o.frequency.value = f; g.gain.setValueAtTime(.0001, t); g.gain.linearRampToValueAtTime(vol, t + .004); g.gain.exponentialRampToValueAtTime(.0001, t + dur); o.connect(g).connect(out); o.start(t); o.stop(t + dur + .02); };
@@ -6643,10 +6665,10 @@ const som = san => efeito(san.includes('#') ? 'mate' : san.includes('+') ? 'xequ
 const IC = { ini: 'M5 5h3v14H5zM20 5v14L9 12z', ant: 'M16 4v16L6 12z', play: 'M7 4v16l13-8z', pausa: 'M6 4h4v16H6zM14 4h4v16h-4z', prox: 'M8 4v16l10-8z', fim: 'M16 5h3v14h-3zM4 5v14l11-7z', som: 'M4 9h4l5-5v16l-5-5H4zM16 8q3 4 0 8M18.500 5q5.500 7 0 14', mudo: 'M4 9h4l5-5v16l-5-5H4zM16 9l5 6M21 9l-5 6', lua: 'M20 14.500A8.500 8.500 0 0 1 9.500 4 8.500 8.500 0 1 0 20 14.500z', sol: 'M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zM12 1v3M12 20v3M1 12h3M20 12h3M4.200 4.200l2.100 2.100M17.700 17.700l2.100 2.100M19.800 4.200l-2.100 2.100M6.300 17.700l-2.100 2.100' };
 const ic = n => `<svg class="ic ${/som|mudo|sol/.test(n) ? 'traco' : ''}" viewBox="0 0 24 24" aria-hidden="true"><path d="${IC[n]}"/></svg>`;
 const pintaSom = () => { $('som').innerHTML = ic(mudo ? 'mudo' : 'som'); $('som').setAttribute('aria-label', mudo ? 'Turn sound on' : 'Turn sound off'); $('som').title = mudo ? 'Turn sound on' : 'Turn sound off'; }; pintaSom();
-$('som').onclick = () => { mudo = !mudo; try { localStorage.capiMudo = mudo ? '1' : '0'; } catch {} pintaSom(); efeito('lance'); };
-let claro = false; try { claro = localStorage.capiTema === 'claro'; } catch {}
+$('som').onclick = () => { mudo = !mudo; try { LS.capiMudo = mudo ? '1' : '0'; } catch {} pintaSom(); efeito('lance'); };
+let claro = false; try { claro = LS.capiTema === 'claro'; } catch {}
 const pintaTema = () => { document.documentElement.dataset.tema = claro ? 'claro' : 'escuro'; const r = claro ? 'Use dark mode' : 'Use light mode'; $('tema').innerHTML = ic(claro ? 'lua' : 'sol'); $('tema').title = r; $('tema').setAttribute('aria-label', r); document.querySelector('meta[name=theme-color]').content = claro ? '#ffffff' : '#262522'; }; pintaTema();
-$('tema').onclick = () => { claro = !claro; try { localStorage.capiTema = claro ? 'claro' : 'escuro'; } catch {} pintaTema(); };
+$('tema').onclick = () => { claro = !claro; try { LS.capiTema = claro ? 'claro' : 'escuro'; } catch {} pintaTema(); };
 
 // ---------- play da revisão ----------
 let relogio = null, vel = 1;
@@ -6929,8 +6951,8 @@ function raioX(fen, marcas) { for (const x of C.perigos(fen)) marcas[x.square] =
 // ---------- treino do dia (repetição espaçada) ----------
 const DIA = 864e5, ESPERA = [1, 2, 4, 8, 16, 30];
 const hoje = () => new Date().setHours(0, 0, 0, 0);
-const ler = (k, v) => { try { return JSON.parse(localStorage[k]) ?? v; } catch { return v; } };
-const gravar = (k, v) => { try { localStorage[k] = JSON.stringify(v); return true; } catch { return false; } };
+const ler = (k, v) => { try { return JSON.parse(LS[k]) ?? v; } catch { return v; } };
+const gravar = (k, v) => { try { LS[k] = JSON.stringify(v); return true; } catch { return false; } };
 function carta(g, k) {
   const x = g.an[k], l = g.part.lances[k], a = g.part.lances[k - 1];
   return { g, k, cor: g.cor, fen: l.before, jogou: C.sanPt(l.san), ant: a ? a.from + a.to : null, melhor: x.melhor, melhorSan: x.melhorSan, melhorFala: x.melhorFala, porque: x.porque, texto: x.texto, tipo: x.tipo, idi: LANG, linha: g.av[k].linha, antes: x.antes, perda: x.perda, contra: 'Game against ' + (g.cor === 'w' ? g.p : g.b), rival: g.cor === 'w' ? g.p : g.b };
@@ -6971,7 +6993,7 @@ function evolucao(R, gs) {
 const TABS = { verde: ['Green', '#ebecd0', '#739552'], madeira: ['Wood', '#edd6b0', '#b88762', 1], nogueira: ['Walnut', '#d8b48a', '#7d4f33', 1], azul: ['Blue', '#eae9d2', '#4b7399'], gelo: ['Ice', '#e4edf3', '#8fb2c9'], roxo: ['Purple', '#efeaf6', '#8876b5'], rosa: ['Pink', '#fbeaee', '#dd8fa5'], cinza: ['Gray', '#dcdcdc', '#8a8d90'], noite: ['Night', '#8b93a3', '#4a5264'] };
 const JOGOS = { capi: 'Capi', rhosgfx: 'Wood', celtic: 'Celtic', fantasy: 'Fantasy', cburnett: 'Classic', merida: 'Book' };
 const visual = { tab: 'verde', pec: 'capi', clara: '#f0e0c0', escura: '#5b8a8a' };
-try { const s = JSON.parse(localStorage.capiVisual || '{}'), cor = /^#[0-9a-f]{6}$/i; if (TABS[s.tab] || s.tab === 'meu') visual.tab = s.tab; if (JOGOS[s.pec]) visual.pec = s.pec; if (cor.test(s.clara)) visual.clara = s.clara; if (cor.test(s.escura)) visual.escura = s.escura; } catch {}
+try { const s = JSON.parse(LS.capiVisual || '{}'), cor = /^#[0-9a-f]{6}$/i; if (TABS[s.tab] || s.tab === 'meu') visual.tab = s.tab; if (JOGOS[s.pec]) visual.pec = s.pec; if (cor.test(s.clara)) visual.clara = s.clara; if (cor.test(s.escura)) visual.escura = s.escura; } catch {}
 const VEIO = 'repeating-linear-gradient(92deg,#0000 0 7px,#5a2d0a14 7px 8px,#0000 8px 17px,#fff1 17px 19px,#0000 19px 26px)';
 const coresDe = k => k === 'meu' ? ['My colors', visual.clara, visual.escura] : TABS[k];
 let virado = false;
@@ -7034,7 +7056,7 @@ $('proArq').onchange = async e => {
   try { if (f.size > 5e6) throw 0; chega = confere(await f.text()); } catch { return $('msgPro').textContent = "That file isn't Coach Capi progress, or it's damaged. Nothing changed."; }
   $('msgPro').textContent = `That file has level ${chega.capiPz?.r ?? 800} and ${plural(Object.keys(chega.capiBaralho || {}).length, 'saved mistake', 'saved mistakes')}. It replaces the progress on this device.`; $('proConf').hidden = false; $('proConf').scrollIntoView({ block: 'center' });
 };
-$('proTroca').onclick = () => { if (!chega) return; for (const k of GUARDA) { try { delete localStorage[k]; } catch {} if (chega[k]) gravar(k, chega[k]); } location.reload(); };
+$('proTroca').onclick = () => { if (!chega) return; for (const k of GUARDA) { try { delete LS[k]; } catch {} if (chega[k]) gravar(k, chega[k]); } location.reload(); };
 $('proNao').onclick = () => { chega = null; $('proConf').hidden = true; $('msgPro').textContent = 'Nothing changed.'; };
 pintaVisual();
 
@@ -7049,7 +7071,7 @@ function registrar(g, q) {
 const doGuardado = x => Object.assign(daPgn(x.pgn, '', { cor: x.cor }), x.trap ? { trap: x.trap } : {});
 const deCapi = () => ler('capiJogos', []).map(doGuardado).reverse();
 function guardaAtual(j) {
-  if (j.fim || !j.hist.length) return void delete localStorage.capiAtual;
+  if (j.fim || !j.hist.length) return void delete LS.capiAtual;
   gravar('capiAtual', { cor: j.cor, rating: j.rating, pers: j.pers, avisa: j.avisa, conta: j.conta, fen0: j.fen0, id: j.id, ...(j.valer ? { rel: { base: j.valer.base, inc: j.valer.inc, w: sobra(j, 'w'), b: sobra(j, 'b') } } : {}), l: j.hist.map(h => h.clk != null ? [h.m.san, h.trap || null, h.clk] : h.trap ? [h.m.san, h.trap] : [h.m.san]) });
 }
 function guardaFim(j) {
@@ -7060,7 +7082,7 @@ function pintaContinua() {
   const s = ler('capiAtual', null), ok = s && Bot.PERS[s.pers] && s.l?.length; $('continua').hidden = !ok;
   if (ok) $('txtCont').textContent = `Your game against ${Bot.PERS[s.pers].nome} ${s.rating} stopped at move ${Math.ceil(s.l.length / 2)}.`;
 }
-$('bCont').onclick = () => { const s = ler('capiAtual', null); try { comecarJogo(s.cor, s.rating, s.fen0, null, s.pers, s.avisa, s); } catch { delete localStorage.capiAtual; larga(); ir('preparo'); pintaContinua(); } };
+$('bCont').onclick = () => { const s = ler('capiAtual', null); try { comecarJogo(s.cor, s.rating, s.fen0, null, s.pers, s.avisa, s); } catch { delete LS.capiAtual; larga(); ir('preparo'); pintaContinua(); } };
 
 // ---------- lista de partidas ----------
 const ESTRELA = '<svg class="ic traco" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.500l2.600 5.400 5.900.8-4.300 4.100 1 5.900-5.200-2.800-5.200 2.800 1-5.900L3.500 9.700l5.900-.8z"/></svg>';
@@ -7139,7 +7161,7 @@ function plano(R, gs, A) {
 // ---------- meus dados ----------
 let guardadas = [];
 function telaDados() {
-  const h = ler('capiHist', []), z = notaPz(), er = Object.values(ler('capiBaralho', {})), kb = Object.keys(localStorage).filter(k => k.startsWith('capi')).reduce((s, k) => s + (k.length + localStorage[k].length) * 2, 0) / 1024;
+  const h = ler('capiHist', []), z = notaPz(), er = Object.values(ler('capiBaralho', {})), kb = Object.keys(LS).filter(k => k.startsWith('capi')).reduce((s, k) => s + (k.length + LS[k].length) * 2, 0) / 1024;
   guardadas = h.map(doGuardado).reverse(); const c = ler('capiJogos', []);
   $('numeros').innerHTML = [[h.length, h.length === 1 ? 'reviewed game' : 'reviewed games'], [c.length, c.length === 1 ? 'played against Capi' : 'played against Capi'], [er.length, er.length === 1 ? 'mistake saved to practice' : 'mistakes saved to practice'], [z.n, `${z.n === 1 ? 'puzzle done' : 'puzzles done'}, level ${z.r}`]].map(([n, t]) => `<div><b>${n}</b><span>${t}</span></div>`).join('');
   $('espaco').textContent = `Takes up ${kb < 1024 ? Math.max(1, Math.round(kb)) + ' KB' : (kb / 1024).toFixed(1) + ' MB'} in this browser. I keep the last ${GUARDA_MAX} reviewed games and all favorites, plus your look, language, sound and last searched user. None of it goes to the internet.`;
@@ -7148,7 +7170,7 @@ function telaDados() {
 $('todasPgn').onclick = () => { const v = new Set(), t = [...ler('capiHist', []), ...favs(), ...ler('capiJogos', [])].map(x => x.pgn.trim()).filter(p => !v.has(p) && v.add(p)); baixar('coach-capi-games.pgn', t.join('\n\n\n') + '\n', 'application/x-chess-pgn'); };
 $('apaga').onclick = () => { $('apagaConf').hidden = false; $('apagaConf').scrollIntoView({ block: 'center' }); };
 $('apagaNao').onclick = () => { $('apagaConf').hidden = true; };
-$('apagaSim').onclick = () => { for (const k of Object.keys(localStorage)) if (k.startsWith('capi') && k !== 'capiLang') delete localStorage[k]; location.reload(); };
+$('apagaSim').onclick = () => { for (const k of Object.keys(LS)) if (k.startsWith('capi') && k !== 'capiLang') delete LS[k]; location.reload(); };
 
 // ---------- meu perfil (sem login: só o nome, guardado aqui) ----------
 let origem = null;
@@ -7174,7 +7196,7 @@ $('bPerfil').onclick = () => { gravar('capiPerfil', origem); guardaCache(); titu
 $('bOutra').onclick = () => { larga(); ir('busca'); };
 $('bCapi2').onclick = () => $('bCapiL').click();
 $('abrePerfil').onclick = () => vai('busca');
-$('tiraPerfil').onclick = () => { delete localStorage.capiPerfil; delete localStorage.capiCache; pintaBusca(); };
+$('tiraPerfil').onclick = () => { delete LS.capiPerfil; delete LS.capiCache; pintaBusca(); };
 
 // ---------- puzzles ----------
 const TEMA = { misto: ['Mixed', 'A bit of everything'], mateIn1: ['Mate in 1', 'End it now'], mateIn2: ['Mate in 2', 'Two moves and done'], hangingPiece: ['Hanging piece', "Take what's free"], fork: ['Fork', 'Hit two at once'], pin: ['Pin', "It can't move away"], skewer: ['Skewer', 'Front one moves, back one falls'], discoveredAttack: ['Discovered attack', 'One moves, the other attacks'], backRankMate: ['Back rank', 'A king with no way out'], trappedPiece: ['Trapped piece', 'Close every square'], defensiveMove: ['Defense', 'Find the saving move'], endgame: ['Endgames', 'Few pieces, high precision'] };
@@ -7643,8 +7665,22 @@ function ligaEvo(raiz) {
 ouvirLista($('linhas'), () => mostradas); ouvirLista($('linhasD'), () => mostradasD);
 if (matchMedia('(display-mode: standalone)').matches) navigator.storage?.persist?.().catch(() => {});
 $('gpl').textContent = GPL;
-for (const b of document.querySelectorAll('[data-lang]')) { b.setAttribute('aria-pressed', b.dataset.lang === LANG); b.onclick = () => { if (b.dataset.lang === LANG) return; try { localStorage.capiLang = b.dataset.lang; } catch {} location.reload(); }; }
+function trocaIdioma(l) {
+  if (l === LANG) return; const v = { t: onde };
+  if (jogo && !jogo.fim && jogo.hist.length) { guardaAtual(jogo); v.t = 'jogo'; }
+  else if (livre) { v.t = 'livre'; v.fen = fenTela; }
+  else if (puz) { v.t = 'puz'; v.cat = puz.cat; }
+  else if (onde === 'revisao' && J?.part && !treino && J.an) { v.i = i; v.g = J.exemplo ? 'exemplo' : { pgn: J.pgn, cor: J.cor, ...(J.trap ? { trap: J.trap } : {}) }; }
+  else if (onde === 'revisao') v.t = jogo ? 'preparo' : 'treinar';
+  else if (onde === 'relatorio' || onde === 'lista') v.t = 'busca';
+  LS.capiLang = l; gravar('capiVolta', v); location.reload();
+}
+for (const b of document.querySelectorAll('[data-lang]')) { b.setAttribute('aria-pressed', b.dataset.lang === LANG); b.onclick = () => trocaIdioma(b.dataset.lang); }
+$('idi').textContent = LANG === 'pt' ? 'EN' : 'PT'; $('idi').lang = LANG === 'pt' ? 'en' : 'pt-BR'; $('idi').title = LANG === 'pt' ? 'Switch to English' : 'Mudar pra português'; $('idi').setAttribute('aria-label', $('idi').title); $('idi').onclick = () => trocaIdioma(LANG === 'pt' ? 'en' : 'pt');
+$('semMem').hidden = !SEMMEM;
 casa();
+{ const v = ler('capiVolta', null); delete LS.capiVolta;
+  try { if (v?.t === 'jogo') $('bCont').click(); else if (v?.t === 'livre') abreLivre(v.fen); else if (v?.t === 'puz') abrePuz(v.cat); else if (v?.g) { const g = v.g === 'exemplo' ? doExemplo() : doGuardado(v.g); abrir(g, v.i || 0); } else if (['preparo', 'busca', 'treinar', 'dados'].includes(v?.t)) ir(v.t); } catch { larga(); ir('inicio'); } }
 window.CapiTeste = { tira, varia, FALAS, COMENTA, capi,  get livre() { return livre; }, abreLivre, blocoEvo, guardaAv, abreAv, relNovo, set pedeRel(v) { pedeRel = v; },  get onde() { return onde; }, ler, gravar, listar, lerAberturas, set titulo(v) { tituloL = v; }, set usuario(v) { usuario = v; }, get partidas() { return partidas; },  confere, pgnTela, virar, get fenTela() { return fenTela; }, get virado() { return virado; },  abrePuz, get puz() { return puz; }, get tocando() { return !!relogio; }, get i() { return i; }, get seq() { return seq; }, toque, ligaSaida,  comecarJogo, get jogo() { return jogo; }, casa,  Motor, abrir, relatar, daPgn, get J() { return J; }, get treino() { return treino; }, set partidas(v) { partidas = v; } };
 })();
 
